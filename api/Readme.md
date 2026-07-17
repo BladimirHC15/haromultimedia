@@ -132,5 +132,5 @@ mievento/folio. para acceder a su reservación.
 Firma y prellenado de Contrato. (admin).
 Administracion de eventos (admin). admin/eventos
 
-
+*Agregar codigos postale para la ubicacion mas exacta del evento.
 
