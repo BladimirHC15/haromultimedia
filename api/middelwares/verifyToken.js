@@ -1,17 +1,15 @@
-import jwt  from 'jsonwebtoken';
+import jwt from "jsonwebtoken";
 
-export const verifyToken = async (req, res, next) => {
-    const token = req.headers["token"];
+export const verifyToken = (req, res, next) => {
+  const token = req.cookies.token;
 
-    if (token) {
-        jwt.verify(token, "secreto", (error, data) => {
-          if (error) return res.status(400).json({ mensaje: "El Token es invalido" });
-          else {
-            req.user = data;
-            next();
-          }
-        });
-      } else {
-        res.status(400).json({ mensaje: "Debes enviar un token" });
-      }
+  if (!token) return res.status(401).json({ message: "No autorizado" });
+
+  jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
+    if (err) return res.status(403).json({ message: "Token inválido o expirado" });
+
+    req.user = decoded;
+    next();
+  });
+
 };

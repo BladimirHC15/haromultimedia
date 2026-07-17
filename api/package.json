@@ -1,25 +1,34 @@
 {
-  "name": "haromultimedia",
+  "name": "server",
   "version": "1.0.0",
   "main": "index.js",
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon app.js"
+    "dev": "cross-env NODE_ENV=development nodemon app.js",
+    "prod": "cross-env NODE_ENV=production node app.js"
   },
   "keywords": [],
   "author": "Bladimir Haro",
   "license": "ISC",
-  "description": "page haromultimedia",
+  "description": "haromultimedia",
   "dependencies": {
     "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
     "express": "^4.19.2",
+    "fs-extra": "^11.3.0",
     "jsonwebtoken": "^9.0.2",
+    "mimetypes": "^0.1.1",
+    "multer": "^1.4.5-lts.2",
     "mysql2": "^3.10.2",
-    "sequelize": "^6.37.3"
+    "path": "^0.12.7",
+    "sequelize": "^6.37.3",
+    "uuidv4": "^6.2.13"
   },
   "devDependencies": {
+    "cross-env": "^10.1.0",
     "nodemon": "^3.1.4"
   }
 }
