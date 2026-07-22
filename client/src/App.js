@@ -1,7 +1,6 @@
 import logo from './logo.svg';
 import './App.css';
 //import components
-import Map from './resources/map';
 import { BsFacebook, BsWhatsapp, BsArrowUp } from "react-icons/bs";
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { LoginAdmin } from './admin/Login';

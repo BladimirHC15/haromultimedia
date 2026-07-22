@@ -21,8 +21,6 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/api', router);
 
-//iniciarCron();
-
 // const initializeDatabase = async () => {
 //   try {
 //     // Sincroniza todos los modelos con la base de datos

@@ -7,8 +7,12 @@ import { createServicio, deleteServicio, getServicios, updateServicio } from "..
 import { createTestimonio, deleteTestimonio, getTestimonioById, getTestimonios, updateTestimonio } from "../controllers/testimonios.controller.js";
 import { verifyToken } from "../middelwares/verifyToken.js";
 import { getAgenda } from "../controllers/agenda.controller.js";
+import { getCodigoPostalByCP } from "../controllers/cpController.js";
 
 const router = express.Router();
+
+// Codigos postales
+router.get('/codigo-postal/:cp', getCodigoPostalByCP);
 
 //Login paths
 router.post('/login', login);

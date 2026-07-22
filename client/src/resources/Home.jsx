@@ -294,8 +294,18 @@ export const Home = () => {
                                         </Title>
 
                                         <Paragraph style={{ color: '#ccc', fontSize: 16 }}>
-                                            Av. Principal #123<br />
-                                            Ciudad de México, México
+                                            Av. Hidalgo 89 A Norte, Centro, 63780<br />
+                                            Xalisco, Nay
+                                        </Paragraph>
+                                    </div>
+
+                                    <div>
+                                        <Title level={4} style={{ color: '#fff' }}>
+                                            Oficina virtual
+                                        </Title>
+
+                                        <Paragraph style={{ color: '#ccc', fontSize: 16 }}>
+                                            Bucerías, Nayarit
                                         </Paragraph>
                                     </div>
 
@@ -305,7 +315,7 @@ export const Home = () => {
                                         </Title>
 
                                         <Paragraph style={{ color: '#ccc', fontSize: 16 }}>
-                                            +52 55 1234 5678
+                                            +52 322 886 8661
                                         </Paragraph>
                                     </div>
 
@@ -315,7 +325,7 @@ export const Home = () => {
                                         </Title>
 
                                         <Paragraph style={{ color: '#ccc', fontSize: 16 }}>
-                                            contacto@fotoyvideo.com
+                                            haromultimedia@hotmail.com
                                         </Paragraph>
                                     </div>
 
@@ -326,7 +336,7 @@ export const Home = () => {
 
                                         <Paragraph style={{ color: '#ccc', fontSize: 16 }}>
                                             Lunes a Sábado<br />
-                                            9:00 AM - 7:00 PM
+                                            10:00 AM - 06:00 PM
                                         </Paragraph>
                                     </div>
                                 </Space>
@@ -342,13 +352,14 @@ export const Home = () => {
                                     }}
                                 >
                                     <iframe
-                                        title="Mapa"
-                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3763.102146438247!2d-99.167665!3d19.432608!2m3!1f0!2f0!3f0!"
+                                        title="Ubicación"
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2272.7549615427697!2d-104.90026011639003!3d21.449335703692185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8427312f63c00001%3A0x6a3d94329690249c!2sVideo%20y%20Foto%20Haro%20Media!5e0!3m2!1ses!2smx!4v1784309323010!5m2!1ses!2smx"
                                         width="100%"
-                                        height="350"
-                                        style={{ border: 0 }}
-                                        allowFullScreen=""
+                                        height="400"
+                                        style={{ border: 0, borderRadius: 12 }}
                                         loading="lazy"
+                                        allowFullScreen
+                                        referrerPolicy="no-referrer-when-downgrade"
                                     />
                                 </div>
                             </Col>

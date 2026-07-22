@@ -7,6 +7,8 @@ const Reserva = conx.define('reservas', {
     fechaEvento: { type: DataTypes.DATEONLY, allowNull: false },
     tipoEvento: { type: DataTypes.ENUM('XV', 'BODA'), allowNull: false },
     ubicacion: { type: DataTypes.STRING },
+    colonia: { type: DataTypes.STRING },
+    calle: { type: DataTypes.STRING },
     estado: {
         type: DataTypes.ENUM('PENDIENTE', 'CONFIRMADA', 'CANCELADA'),
         defaultValue: 'PENDIENTE'

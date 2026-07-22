@@ -160,7 +160,7 @@ export const Agenda = () => {
                                 </Descriptions.Item>
 
                                 <Descriptions.Item label="Ubicación">
-                                    {selectedDay.evento.reserva?.ubicacion}
+                                    {selectedDay.evento.reserva?.ubicacion}, {selectedDay.evento.reserva?.colonia}, {selectedDay.evento.reserva?.calle}
                                 </Descriptions.Item>
 
                                 <Descriptions.Item label="Total">

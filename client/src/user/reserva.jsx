@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
     Card, Steps, Form, Input, Button, Row, Col,
     Typography, DatePicker, Checkbox, Divider,
-    message, Layout, Space, Tag
+    message, Layout, Space, Tag,
+    Select
 } from 'antd';
 import dayjs from 'dayjs';
 import { HeaderComponent } from '../resources/components/header';
@@ -29,6 +30,10 @@ export const Reserva = () => {
     const [selectedExtras, setSelectedExtras] = useState([]);
     const [paquetes, setPaquetes] = useState([]);
     const [extras, setExtras] = useState([]);
+    //
+    const [colonias, setColonias] = useState([]);
+    const [coloniaSeleccionada, setColoniaSeleccionada] = useState("");
+    const [cp, setCp] = useState("");
 
     const getPaquetes = async () => {
         try {
@@ -37,6 +42,64 @@ export const Reserva = () => {
             setPaquetes(data);
         } catch (error) {
             console.error('Error al obtener paquetes:', error);
+        }
+    };
+
+    // Buscar ubicación mediante el codigo Postal.
+    const handleCpChange = async (e) => {
+        const codigo_postal = e.target.value;
+        // solo números
+        const limpio = codigo_postal.replace(/\D/g, "");
+        setCp(limpio);
+
+        // limpiar si no tiene 5 dígitos
+        if (limpio.length !== 5) {
+
+            setColonias([]);
+
+            form.setFieldsValue({
+                estado: "",
+                ciudad: "",
+                colonia: ""
+            });
+
+            return;
+        }
+
+        if (codigo_postal.length === 5) {
+            try {
+                const response = await fetch(`/codigo-postal/${limpio}`);
+
+                if (!response.ok) {
+                    throw new Error('Error al consultar el código postal');
+                }
+
+                const data = await response.json();
+
+                console.log("Respuesta backend:", data);
+
+                setColonias(data.colonias || []);
+
+                // Autollenar los campos de estado y municipio
+                form.setFieldsValue({
+                    estado: data.estado || "",
+                    ciudad: data.ciudad || "",
+                });
+
+            } catch (error) {
+                console.error("Error al buscar el CP:", error);
+                setColonias([]);
+                form.setFieldsValue({
+                    estado: "",
+                    ciudad: "",
+                });
+            }
+        } else {
+            setColonias([]);
+            form.setFieldsValue({
+                estado: "",
+                ciudad: "",
+            });
         }
     };
 
@@ -148,7 +211,9 @@ export const Reserva = () => {
             servicios: selectedExtras,
             tipoEvento: values.tipoEvento,
             fechaEvento: selectedDate,
-            ubicacion: values.ubicacion,
+            ubicacion: values.cp,
+            colonia: values.colonia,
+            calle: values.calle,
             notas: values.notas,
             total
         };
@@ -177,16 +242,16 @@ export const Reserva = () => {
             Paquete: ${selectedPackage.nombre}
             Fecha: ${dayjs(selectedDate).format('DD/MM/YYYY')}
             Tipo de evento: ${values.tipoEvento}
-            Ubicación: ${values.ubicacion}
+            Ubicación: ${values.cp}, ${values.colonia}, ${values.calle}
             Servicios extra: ${selectedExtras.length > 0
-                            ? selectedExtras
-                                .map((id) => {
-                                    const extra = extras.find((e) => e.id === id);
-                                    return extra?.nombre;
-                                })
-                                .join(', ')
-                            : 'Sin extras'
-                        }
+                ? selectedExtras
+                    .map((id) => {
+                        const extra = extras.find((e) => e.id === id);
+                        return extra?.nombre;
+                    })
+                    .join(', ')
+                : 'Sin extras'
+            }
             Notas adicionales: ${values.notas || 'Ninguna'}
             Total: $${total.toLocaleString()}
 
@@ -440,7 +505,7 @@ export const Reserva = () => {
                                     <Col xs={24} md={12}>
                                         <Form.Item
                                             name="nombre"
-                                            label="Nombre"
+                                            label="Nombre completo"
                                             rules={[
                                                 {
                                                     required: true,
@@ -476,7 +541,7 @@ export const Reserva = () => {
                                     <Col xs={24} md={12}>
                                         <Form.Item
                                             name="email"
-                                            label="Correo"
+                                            label="Correo electrónico"
                                             rules={[
                                                 {
                                                     required: true,
@@ -518,35 +583,55 @@ export const Reserva = () => {
                                         >
                                             <DatePicker size='large' style={{ width: '100%' }} readOnly />
                                         </Form.Item>
-                                    </Col>
 
-                                    <Col xs={24} md={12}>
-                                        <Form.Item
-                                            name="ubicacion"
-                                            label="Ubicación"
-                                            rules={[
-                                                {
-                                                    required: true,
-                                                    message: 'Ingresa la ubicación del evento'
-                                                }
-                                            ]}
-                                        >
-                                            <Input
-                                                size="large"
-                                                placeholder="Salón, iglesia, jardín..."
-                                            />
-                                        </Form.Item>
-                                    </Col>
-
-                                    <Col span={24}>
                                         <Form.Item
                                             name="notas"
                                             label="Notas adicionales"
                                         >
                                             <TextArea
-                                                rows={4}
-                                                placeholder="Cuéntanos más sobre tu evento"
+                                                rows={6}
+                                                placeholder="Si es necesario puedes contarnos más sobre tu evento, ubicación, etc..."
                                             />
+                                        </Form.Item>
+                                    </Col>
+
+                                    <Col xs={24} md={12}>
+                                        <Form.Item label="Ubicación" name="cp" rules={[{ required: true, message: 'Campo requerido' }]}>
+                                            <Input type="text"
+                                                size='large'
+                                                placeholder="Ingresa tu código postal"
+                                                value={cp}
+                                                onChange={handleCpChange}
+                                                maxLength={5} />
+                                        </Form.Item>
+
+                                        <Form.Item
+                                            label="Colonia"
+                                            name="colonia"
+                                            rules={[{ required: true, message: "Selecciona una colonia" }]}>
+                                            <Select
+                                                size='large'
+                                                value={coloniaSeleccionada || undefined}
+                                                onChange={(value) => setColoniaSeleccionada(value)}
+                                                placeholder="Selecciona una colonia"
+
+                                                options={colonias.map((colonia) => ({
+                                                    label: colonia,
+                                                    value: colonia,
+                                                }))}
+                                            />
+                                        </Form.Item>
+
+                                        <Form.Item
+                                            label="Calle y número"
+                                            name="calle"
+                                            rules={[
+                                                {
+                                                    required: true,
+                                                    message: 'Ingresa tu teléfono'
+                                                }
+                                            ]}>
+                                            <Input size='large' placeholder="Ingresa calle y número" />
                                         </Form.Item>
                                     </Col>
 
@@ -567,7 +652,7 @@ export const Reserva = () => {
                                 </Title>
 
                                 <Paragraph>
-                                    Personaliza tu experiencia agregando servicios adicionales.
+                                    Personaliza tu experiencia agregando servicios adicionales, si no los nececitas da clic en conitnuar.
                                 </Paragraph>
 
                                 <Checkbox.Group

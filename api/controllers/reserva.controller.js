@@ -38,6 +38,8 @@ export const createReserva = async (req, res) => {
             fechaEvento,
             tipoEvento,
             ubicacion,
+            colonia,
+            calle,
             total
         } = req.body;
 
@@ -63,6 +65,8 @@ export const createReserva = async (req, res) => {
             fechaEvento,
             tipoEvento,
             ubicacion,
+            colonia,
+            calle,
             total,
         }, { transaction: t });
 
@@ -77,7 +81,8 @@ export const createReserva = async (req, res) => {
 
         await Agenda.create({
             fecha: fechaEvento,
-            estado: 'RESERVADO'
+            estado: 'RESERVADO',
+            reservaId: reserva.id
         }, { transaction: t });
 
         await t.commit();
@@ -154,6 +159,8 @@ export const updateReserva = async (req, res) => {
             fechaEvento,
             tipoEvento,
             ubicacion,
+            colonia,
+            calle,
             total,
             anticipo,
             estado
@@ -172,6 +179,8 @@ export const updateReserva = async (req, res) => {
             fechaEvento,
             tipoEvento,
             ubicacion,
+            colonia,
+            calle,
             total,
             anticipo,
             estado
