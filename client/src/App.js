@@ -9,22 +9,28 @@ import { Reserva } from './user/reserva';
 import { Resumen } from './user/resumen';
 import ProtectedRoute from './ProtectedRoute';
 import { DashboardAdmin } from './admin/Dashboard';
+import { ConfigProvider } from 'antd';
+import esES from 'antd/locale/es_ES';
+import { Anticipo } from './user/reserva/anticipo';
 
 function App() {
   return (
-    <div className='App'>
-      <BrowserRouter>
-        <Routes>
-          <Route path='/' element={<Home />}></Route>
-          <Route path='/admin' element={<LoginAdmin />}></Route>
-          <Route path='/reserva' element={<Reserva />}></Route>
-          <Route path='/reserva/:folio' element={<Resumen />}></Route>
-          <Route element={<ProtectedRoute redirectPath="/" />}>
-            <Route path='/admin/inicio' element={<DashboardAdmin />} />
-          </Route>
-        </Routes>
-    </BrowserRouter>
-    </div >
+    <ConfigProvider locale={esES}>
+      <div className='App'>
+        <BrowserRouter>
+          <Routes>
+            <Route path='/' element={<Home />}></Route>
+            <Route path='/admin' element={<LoginAdmin />}></Route>
+            <Route path='/reserva' element={<Reserva />}></Route>
+            <Route path='/reserva/:folio' element={<Resumen />}></Route>
+            <Route path='/reserva/:folio/anticipo' element={<Anticipo />}></Route>
+            <Route element={<ProtectedRoute redirectPath="/" />}>
+              <Route path='/admin/inicio' element={<DashboardAdmin />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </div >
+    </ConfigProvider>
   );
 }
 

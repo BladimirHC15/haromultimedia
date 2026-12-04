@@ -16,6 +16,7 @@ export const HeaderComponent = ({ folio }) => {
     const isAdmin = location.pathname === '/admin/inicio';
     const isReservaPage = location.pathname === '/reserva';
     const isResumenPage = location.pathname === `/reserva/${folio}`;
+    const isAnticipoPage = location.pathname === `/reserva/${folio}/anticipo`;
 
     const scrollToSection = (id) => {
         const section = document.getElementById(id);
@@ -27,30 +28,26 @@ export const HeaderComponent = ({ folio }) => {
         }
     };
 
-const handleLogout = () => {
-    Modal.confirm({
-        title: 'Cerrar sesión',
-        content: '¿Estás seguro de que deseas cerrar sesión?',
-        okText: 'Sí',
-        cancelText: 'Cancelar',
+    const handleLogout = () => {
+        Modal.confirm({
+            title: 'Cerrar sesión',
+            content: '¿Estás seguro de que deseas cerrar sesión?',
+            okText: 'Sí',
+            cancelText: 'Cancelar',
 
-        async onOk() {
-            try {
-                await fetch('/logout', {
-                    method: 'POST',
-                    credentials: 'include',
-                });
-                navigate('/');
-            } catch (error) {
-                console.error(error);
+            async onOk() {
+                try {
+                    await fetch('/logout', {
+                        method: 'POST',
+                        credentials: 'include',
+                    });
+                    navigate('/');
+                } catch (error) {
+                    console.error(error);
+                }
             }
-        }
-    });
-};
-
-useEffect(() => {
-    console.log(isResumenPage)
-},[])
+        });
+    };
 
     return (
         <>
@@ -104,6 +101,19 @@ useEffect(() => {
                         </Link>
                     </div>
 
+                ) : isAnticipoPage ? (
+
+                    /* HEADER ANTICIPO */
+                    <div>
+                        <Link to={`/reserva/${folio}`}>
+                            <Button type="primary">
+                                <span style={{ color: '#fff' }}>
+                                    Volver
+                                </span>
+                            </Button>
+                        </Link>
+                    </div>
+                    
                 ) : (
 
                     /* LANDING */

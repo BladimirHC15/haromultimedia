@@ -7,7 +7,10 @@ import {
     Descriptions,
     List,
     Typography,
-    Spin
+    Spin,
+    Button,
+    Space,
+    Divider
 } from 'antd';
 
 const { Text } = Typography;
@@ -18,11 +21,15 @@ export const Agenda = () => {
     const [loading, setLoading] = useState(true);
 
     const [open, setOpen] = useState(false);
+
     const [selectedDay, setSelectedDay] = useState(null);
+    const [selectedEvent, setSelectedEvent] = useState(null);
+
 
     useEffect(() => {
         obtenerAgenda();
     }, []);
+
 
     const obtenerAgenda = async () => {
 
@@ -34,12 +41,17 @@ export const Agenda = () => {
             setAgenda(data);
 
         } catch (error) {
+
             console.error(error);
+
         } finally {
+
             setLoading(false);
+
         }
 
     };
+
 
     const getBadgeStatus = (estado) => {
 
@@ -61,43 +73,68 @@ export const Agenda = () => {
 
     };
 
+
     const cellRender = (value) => {
 
         const fecha = value.format('YYYY-MM-DD');
 
-        const evento = agenda.find(item => item.fecha === fecha);
+        const eventos = agenda.filter(
+            item => item.fecha === fecha
+        );
 
-        if (!evento) return null;
+
+        if (eventos.length === 0) {
+            return null;
+        }
+
 
         return (
-            <div>
+
+            <Space orientation="vertical">
                 <Badge
-                    status={getBadgeStatus(evento.estado)}
-                    text={evento.estado}
+                    status="error"
+                    text={`${eventos.length} evento${eventos.length > 1 ? 's' : ''}`}
                 />
-            </div>
+            </Space>
         );
 
     };
+
 
     const onSelect = (value) => {
 
         const fecha = value.format('YYYY-MM-DD');
 
-        const evento = agenda.find(item => item.fecha === fecha);
+
+        const eventos = agenda.filter(
+            item => item.fecha === fecha
+        );
+
 
         setSelectedDay({
             fecha,
-            evento
+            eventos
         });
+
+
+        setSelectedEvent(null);
 
         setOpen(true);
 
     };
 
+
+    const verDetalle = (evento) => {
+
+        setSelectedEvent(evento);
+
+    };
+
+
     return (
 
         <>
+
             <Card title="Agenda de Reservas">
 
                 {
@@ -105,79 +142,221 @@ export const Agenda = () => {
 
                         <Spin />
 
-                        :
+                    :
 
                         <Calendar
                             cellRender={cellRender}
                             onSelect={onSelect}
                         />
+
                 }
 
             </Card>
 
+
             <Drawer
+
                 title={selectedDay?.fecha}
-                width={500}
+
+                size={500}
+
                 open={open}
-                onClose={() => setOpen(false)}
+
+                onClose={() => {
+
+                    setOpen(false);
+                    setSelectedEvent(null);
+
+                }}
+
             >
 
                 {
-
-                    !selectedDay?.evento ?
-
-                        <Text>
-                            No existe ninguna reserva para esta fecha.
-                        </Text>
-
-                        :
+                    !selectedEvent ?
 
                         <>
 
-                            <Descriptions
-                                column={1}
+                            <Text strong>
+                                Eventos del día: {selectedDay?.eventos?.length || 0}/3
+                            </Text>
+
+
+                            <Divider />
+
+
+                            <List
+
                                 bordered
+
+                                dataSource={
+                                    selectedDay?.eventos || []
+                                }
+
+                                renderItem={(evento) => (
+
+                                    <List.Item>
+
+                                        <Button
+                                            block
+                                            onClick={() => verDetalle(evento)}
+                                        >
+
+                                            {evento.reserva?.cliente?.nombre}
+                                            {' - '}
+                                            {evento.reserva?.paquete?.nombre}
+
+                                        </Button>
+
+                                    </List.Item>
+
+                                )}
+
+                            />
+
+                        </>
+
+
+                    :
+
+                        <>
+
+                            <Button
+                                onClick={() => setSelectedEvent(null)}
+                                style={{
+                                    marginBottom: 20
+                                }}
+                            >
+                                ← Regresar
+                            </Button>
+
+
+                            <Descriptions
+
+                                column={1}
+
+                                bordered
+
                             >
 
                                 <Descriptions.Item label="Estado">
-                                    {selectedDay.evento.estado}
+
+                                    {selectedEvent.estado}
+
                                 </Descriptions.Item>
+
 
                                 <Descriptions.Item label="Cliente">
-                                    {selectedDay.evento.reserva?.cliente?.nombre}
+
+                                    {selectedEvent.reserva?.cliente?.nombre}
+
                                 </Descriptions.Item>
+
 
                                 <Descriptions.Item label="Teléfono">
-                                    {selectedDay.evento.reserva?.cliente?.telefono}
+
+                                    {selectedEvent.reserva?.cliente?.telefono}
+
                                 </Descriptions.Item>
+
 
                                 <Descriptions.Item label="Evento">
-                                    {selectedDay.evento.reserva?.tipoEvento}
+
+                                    {selectedEvent.reserva?.tipoEvento}
+
                                 </Descriptions.Item>
+
 
                                 <Descriptions.Item label="Paquete">
-                                    {selectedDay.evento.reserva?.paquete?.nombre}
+
+                                    {selectedEvent.reserva?.paquete?.nombre}
+
                                 </Descriptions.Item>
+
 
                                 <Descriptions.Item label="Ubicación">
-                                    {selectedDay.evento.reserva?.ubicacion}, {selectedDay.evento.reserva?.colonia}, {selectedDay.evento.reserva?.calle}
+
+                                    <>
+
+                                        <p>
+                                            {selectedEvent.reserva?.ubicacion},
+                                            {' '}
+                                            {selectedEvent.reserva?.colonia},
+                                            {' '}
+                                            {selectedEvent.reserva?.calle}
+                                        </p>
+
+
+                                        <iframe
+
+                                            title="Ubicación del evento"
+
+                                            width="100%"
+
+                                            height="250"
+
+                                            style={{
+                                                border: 0,
+                                                borderRadius: 12,
+                                                marginTop: 10
+                                            }}
+
+                                            loading="lazy"
+
+                                            src={
+                                                `https://www.google.com/maps?q=${encodeURIComponent(
+                                                    `${selectedEvent.reserva?.ubicacion},
+                                                    ${selectedEvent.reserva?.colonia},
+                                                    ${selectedEvent.reserva?.calle}`
+                                                )}&output=embed`
+                                            }
+
+                                        />
+
+                                    </>
+
                                 </Descriptions.Item>
 
-                                <Descriptions.Item label="Total">
-                                    $
-                                    {selectedDay.evento.reserva?.total}
+
+                                <Descriptions.Item label="Notas">
+
+                                    {selectedEvent.reserva?.notas}
+
                                 </Descriptions.Item>
+
+
+                                <Descriptions.Item label="Anticipo">
+
+                                    $
+                                    {selectedEvent.reserva?.anticipo}
+
+                                </Descriptions.Item>
+
+
+                                <Descriptions.Item label="Total">
+
+                                    $
+                                    {selectedEvent.reserva?.total}
+
+                                </Descriptions.Item>
+
 
                             </Descriptions>
 
+
                             <br />
 
+
                             <List
-                                header="Servicios adicionales"
+
+                                header="Servicios extras"
+
                                 bordered
+
                                 dataSource={
-                                    selectedDay.evento.reserva?.servicio_extras || []
+                                    selectedEvent.reserva?.servicio_extras || []
                                 }
+
+
                                 renderItem={(item) => (
 
                                     <List.Item>
@@ -192,11 +371,13 @@ export const Agenda = () => {
                                     </List.Item>
 
                                 )}
+
                             />
 
                         </>
 
                 }
+
 
             </Drawer>
 

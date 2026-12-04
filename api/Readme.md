@@ -110,11 +110,11 @@ Se hace contrato con:
 - 2,000 pesos el día de la sesión
 - Y se liquida 1 dia antes ó antes de iniciar la misa.
 
-RENTA DE CABALLETE: 400 PESOS
+RENTA DE CABALLETE: 400 PESOS *listo*
 
-Maximo 3 eventos por día.
-Si existe una Sesión Se puede un Evento en la misma Fecha (boda xv o sesion). falta agregar y manejar la sesión.
-Sesion no se pueden los días sabados.
+Maximo 3 eventos por día. *listo*
+Si existe una Sesión Se puede un Evento en la misma Fecha (boda xv o sesion). falta agregar y manejar la sesión. *listo*
+Sesion no se pueden los días sabados. *listo*
 Ubicaciones disponibles por sesión. costos extras por moverse entre sesión.
 
 Check de si la seremonia es Religiosa, Civil o solo Fiesta. (descuento al precio original si solo es fiesta).

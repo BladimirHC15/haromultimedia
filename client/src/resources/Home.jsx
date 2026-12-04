@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Layout, Typography, Row, Col, Card, Button, Space, Carousel, Tag } from 'antd';
+import { Layout, Typography, Row, Col, Card, Button, Space, Carousel, Tag, Image, Pagination } from 'antd';
 import {
     CameraOutlined,
     VideoCameraOutlined,
@@ -12,6 +12,13 @@ import img2 from '../assets/img_2.jpg';
 import img3 from '../assets/img_3.jpg';
 import img4 from '../assets/img_5.jpg';
 import img5 from '../assets/img_7.jpg';
+import img6 from '../assets/img_9.jpeg';
+import img7 from '../assets/img_10.jpg';
+import img8 from '../assets/img_11.jpg';
+import img9 from '../assets/img_12.jpg';
+import img10 from '../assets/img_13.jpg';
+import img11 from '../assets/img_16.png';
+import img12 from '../assets/img_17.png';
 import { Footer } from './components/footer';
 
 
@@ -19,6 +26,17 @@ const { Header, Content } = Layout;
 const { Title, Paragraph } = Typography;
 
 export const Home = () => {
+    const [pagina, setPagina] = useState(1);
+    // obtener las imagenes
+    const imagenes = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10, img11, img12];
+
+    const fotosPorPagina = 6;
+
+    const inicio = (pagina - 1) * fotosPorPagina;
+    const fin = inicio + fotosPorPagina;
+
+    const imagenesPagina = imagenes.slice(inicio, fin);
+
     const navigate = useNavigate();
     const [paquetes, setPaquetes] = useState([]);
     const [paqueteSeleccionado, setPaqueteSeleccionado] = useState(null);
@@ -68,8 +86,9 @@ export const Home = () => {
                         }}
                     >
                         <Row
-                            gutter={[40, 40]}
+                            justify="center"
                             align="middle"
+                            style={{ width: '100%' }}
                         >
                             {/*  TEXTO */}
                             <Col xs={24} md={12}>
@@ -89,76 +108,6 @@ export const Home = () => {
                                     que cuentan tu historia.
                                 </Paragraph>
                             </Col>
-                            {/* CARRUSEL */}
-                            <Col xs={24} md={12}>
-
-                                <Carousel
-                                    autoplay
-                                    dots
-                                    effect="scrollx"
-                                >
-                                    <div>
-                                        <img
-                                            src={img1}
-                                            alt="evento 1"
-                                            style={{
-                                                width: '100%',
-                                                height: 600,
-                                                objectFit: 'cover',
-                                                borderRadius: 20
-                                            }}
-                                        />
-                                    </div>
-                                    <div>
-                                        <img
-                                            src={img2}
-                                            alt="evento 2"
-                                            style={{
-                                                width: '100%',
-                                                height: 600,
-                                                objectFit: 'cover',
-                                                borderRadius: 20
-                                            }}
-                                        />
-                                    </div>
-                                    <div>
-                                        <img
-                                            src={img3}
-                                            alt="evento 3"
-                                            style={{
-                                                width: '100%',
-                                                height: 600,
-                                                objectFit: 'cover',
-                                                borderRadius: 20
-                                            }}
-                                        />
-                                    </div>
-                                    <div>
-                                        <img
-                                            src={img4}
-                                            alt="evento 3"
-                                            style={{
-                                                width: '100%',
-                                                height: 600,
-                                                objectFit: 'cover',
-                                                borderRadius: 20
-                                            }}
-                                        />
-                                    </div>
-                                    <div>
-                                        <img
-                                            src={img5}
-                                            alt="evento 3"
-                                            style={{
-                                                width: '100%',
-                                                height: 600,
-                                                objectFit: 'cover',
-                                                borderRadius: 20
-                                            }}
-                                        />
-                                    </div>
-                                </Carousel>
-                            </Col>
                         </Row>
                     </div>
                 </div>
@@ -172,22 +121,11 @@ export const Home = () => {
                     <Row gutter={[24, 24]}>
                         {paquetes.map((paquete) => (
                             <Col xs={24} sm={12} md={8} key={paquete.id} >
-                                <Card
-                                    hoverable
-                                    cover={
-                                        <div
-                                            style={{
-                                                height: 200,
-                                                background: '#ccc',
-                                                display: 'flex',
-                                            }}
-                                        />
-                                    }
-                                >
+                                <Card>
                                     <Title level={3}>
                                         {paquete.nombre}
                                     </Title>
-                                    <Tag variant='outlined' color="geekblue" className='mb-3'>
+                                    <Tag variant='filled' color="blue" className='mb-3'>
                                         {paquete.tipo}
                                     </Tag>
 
@@ -200,7 +138,8 @@ export const Home = () => {
                                     </Title>
 
                                     <Button
-                                        type="primary"
+                                        variant='solid'
+                                        color='blue'
                                         block
                                         onClick={() => navigate('/reserva', { state: { paquete } })}
                                     >
@@ -212,46 +151,76 @@ export const Home = () => {
                     </Row>
                 </div>
 
-                {/*  SERVICIOS EXTRA */}
-                {/* <div id='servicios' style={{ background: '#f5f5f5', padding: '60px 20px' }}>
-                    <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-                        <Title level={2} style={{ textAlign: 'center' }}>
-                            Servicios Extra
+                {/* Galería */}
+                <div
+                    id="galeria"
+                    style={{
+                        background: '#f5f5f5',
+                        padding: '60px 20px'
+                    }}
+                >
+                    <div
+                        style={{
+                            maxWidth: 1200,
+                            margin: '0 auto'
+                        }}
+                    >
+                        <Title
+                            level={2}
+                            style={{
+                                textAlign: 'center'
+                            }}
+                        >
+                            Galería
                         </Title>
 
                         <Row gutter={[24, 24]}>
-                            <Col xs={24} md={8}>
-                                <Card>
-                                    <CameraOutlined style={{ fontSize: 30 }} />
-                                    <Title level={4}>Sesión Previa</Title>
-                                    <Paragraph>
-                                        Captura momentos antes del evento con una sesión profesional.
-                                    </Paragraph>
-                                </Card>
-                            </Col>
-
-                            <Col xs={24} md={8}>
-                                <Card>
-                                    <VideoCameraOutlined style={{ fontSize: 30 }} />
-                                    <Title level={4}>Video Drone</Title>
-                                    <Paragraph>
-                                        Tomas aéreas cinematográficas para un resultado espectacular.
-                                    </Paragraph>
-                                </Card>
-                            </Col>
-
-                            <Col xs={24} md={8}>
-                                <Card>
-                                    <StarOutlined style={{ fontSize: 30 }} />
-                                    <Title level={4}>Álbum Premium</Title>
-                                    <Paragraph>
-                                        Recuerdos impresos con la mejor calidad.
-                                    </Paragraph>
-                                </Card>
-                            </Col>
+                            <Image.PreviewGroup>
+                                {imagenesPagina.map((img, index) => (
+                                    <Col
+                                        xs={24}
+                                        sm={12}
+                                        md={8}
+                                        key={img}
+                                    >
+                                        <Card
+                                            cover={
+                                                <Image
+                                                    alt={`evento ${index + 1}`}
+                                                    src={img}
+                                                    height={300}
+                                                    style={{
+                                                        width: '100%',
+                                                        objectFit: 'cover'
+                                                    }}
+                                                    preview={{
+                                                        mask: 'Ver imagen'
+                                                    }}
+                                                />
+                                            }
+                                        />
+                                    </Col>
+                                ))}
+                            </Image.PreviewGroup>
                         </Row>
+
+                        <div
+                            style={{
+                                display: 'flex',
+                                justifyContent: 'center',
+                                marginTop: 40
+                            }}
+                        >
+                            <Pagination
+                                current={pagina}
+                                pageSize={fotosPorPagina}
+                                total={imagenes.length}
+                                onChange={(page) => setPagina(page)}
+                                showSizeChanger={false}
+                            />
+                        </div>
                     </div>
-                </div> */}
+                </div>
 
                 {/* Contacto */}
                 <div

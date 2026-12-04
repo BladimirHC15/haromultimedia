@@ -86,11 +86,11 @@ export const DashboardAdmin = () => {
                                 icon: <DashboardOutlined />,
                                 label: 'Dashboard'
                             },
-                            {
-                                key: 'reservas',
-                                icon: <CalendarOutlined />,
-                                label: 'Reservas'
-                            },
+                            // {
+                            //     key: 'reservas',
+                            //     icon: <CalendarOutlined />,
+                            //     label: 'Reservas'
+                            // },
                             {
                                 key: 'agenda',
                                 icon: <CalendarOutlined />,

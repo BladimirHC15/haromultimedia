@@ -7,24 +7,42 @@ import ReservaServicio from "../models/reservaServiciosModel.js";
 import Agenda from "../models/agendaModel.js";
 import { Op } from "sequelize";
 
-export const verificarFecha = async (req, res) => {
-    const { fechaEvento } = req.body;
+const MAX_EVENTOS_DIA = 3;
 
-    const fechaOcupada = await Agenda.findOne({
+const hayDisponibilidad = async (fechaEvento) => {
+    const eventosDelDia = await Agenda.count({
         where: {
-            fecha: fechaEvento
+            fecha: fechaEvento,
+            estado: 'RESERVADO'
         }
     });
 
-    if (fechaOcupada) {
-        return res.status(400).json({
-            message: 'La fecha seleccionada no está disponible, por favor elegir otra fecha'
+    return eventosDelDia < MAX_EVENTOS_DIA;
+};
+
+export const verificarFecha = async (req, res) => {
+    try {
+        const { fechaEvento } = req.body;
+
+        const disponible = await hayDisponibilidad(fechaEvento);
+
+        if (!disponible) {
+            return res.status(400).json({
+                disponible: false,
+                message: 'Ya no hay disponibilidad para esa fecha.'
+            });
+        }
+
+        res.status(200).json({
+            disponible: true,
+            message: 'Fecha disponible.'
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            error: error.message
         });
     }
-
-    return res.status(200).json({
-        message: 'Fecha disponible'
-    });
 };
 
 export const createReserva = async (req, res) => {
@@ -40,19 +58,18 @@ export const createReserva = async (req, res) => {
             ubicacion,
             colonia,
             calle,
+            notas,
             total
         } = req.body;
 
-        // validar disponibilidad de la fecha
-        const fechaOcupada = await Agenda.findOne({
-            where: {
-                fecha: fechaEvento
-            }
-        });
+        const disponible = await hayDisponibilidad(fechaEvento);
 
-        if (fechaOcupada) {
+        if (!disponible) {
             await t.rollback();
-            return res.status(400).json({ message: 'La fecha seleccionada no está disponible, por favor elegir otra fecha' });
+
+            return res.status(400).json({
+                message: 'La fecha seleccionada ya no tiene disponibilidad.'
+            });
         }
 
         // Crear cliente
@@ -67,6 +84,7 @@ export const createReserva = async (req, res) => {
             ubicacion,
             colonia,
             calle,
+            notas,
             total,
         }, { transaction: t });
 
@@ -82,6 +100,7 @@ export const createReserva = async (req, res) => {
         await Agenda.create({
             fecha: fechaEvento,
             estado: 'RESERVADO',
+            notas: notas || '',
             reservaId: reserva.id
         }, { transaction: t });
 

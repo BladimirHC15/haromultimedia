@@ -141,7 +141,7 @@ export const Reserva = () => {
 
     const limpiarSeleccion = () => {
         setSelectedPackage(null);
-        setSelectedDate(null);
+        //setSelectedDate(null);
         setSelectedExtras([]);
         form.resetFields();
     };
@@ -285,7 +285,6 @@ export const Reserva = () => {
                 fechaEvento: selectedDate
             });
         }
-
     }, [selectedPackage]);
 
     return (
@@ -319,7 +318,7 @@ export const Reserva = () => {
                                 marginBottom: 40
                             }}
                         >
-                            <Paragraph style={{ fontSize: 20 }}>
+                            <Paragraph style={{ fontSize: 40 }}>
                                 Completa el proceso para apartar tu evento.
                             </Paragraph>
                         </div>
@@ -375,13 +374,26 @@ export const Reserva = () => {
                                                     { required: true, message: 'Por favor, ingresa la fecha del evento' }
                                                 ]}
                                             >
-                                                <DatePicker
-                                                    style={{ width: '100%' }}
-                                                    disabledDate={(current) =>
-                                                        current && current < dayjs().add(1, 'day').startOf('day')
-                                                    }
-                                                    onChange={verificarFecha}
-                                                />
+                                                {selectedPackage?.id === 7 ? (
+                                                    // renderizar un DatePicker que solo permita dias Sábados.
+                                                    
+                                                    <DatePicker
+                                                        style={{ width: '100%' }}
+                                                        disabledDate={(current) =>
+                                                            current && (current < dayjs().add(1, 'day').startOf('day') || current.day() !== 6)
+                                                        }
+                                                        onChange={verificarFecha}
+                                                    />
+                                                ) : (
+                                                    <DatePicker
+                                                        style={{ width: '100%' }}
+                                                        disabledDate={(current) =>
+                                                            current && current < dayjs().add(1, 'day').startOf('day')
+                                                        }
+                                                        onChange={verificarFecha}
+                                                    />
+                                                )
+                                                }
                                             </Form.Item>
                                         </Card>
                                     </Col>
@@ -590,7 +602,7 @@ export const Reserva = () => {
                                         >
                                             <TextArea
                                                 rows={6}
-                                                placeholder="Si es necesario puedes contarnos más sobre tu evento, ubicación, etc..."
+                                                placeholder="Si es necesario puedes contarnos más sobre tu evento, nombre de la iglesia, ubicación, etc..."
                                             />
                                         </Form.Item>
                                     </Col>

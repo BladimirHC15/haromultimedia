@@ -92,17 +92,18 @@ export const Resumen = () => {
                             />
 
                             <Divider />
-                            <Space direction="vertical" style={{ width: '100%' }}>
-                                <Button variant="filled" color="geekblue" block>
-                                    Dar anticipo
-                                </Button>
-
+                            <Space orientation="vertical" style={{ width: '100%' }}>
+                                <Link to={`/reserva/${folio}/anticipo`}>
+                                    <Button variant="filled" color="geekblue" block>
+                                        Dar anticipo
+                                    </Button>
+                                </Link>
                                 <Button variant="filled" color="geekblue" block>
                                     Modificar reserva
                                 </Button>
 
                                 <Button variant="filled" color="geekblue" block>
-                                    Cancelar reserva
+                                    Solicitar cancelación
                                 </Button>
                             </Space>
                         </Card>
